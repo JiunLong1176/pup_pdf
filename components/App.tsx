@@ -24,6 +24,8 @@ export default function App() {
   const [dragId, setDragId] = useState<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
   const addMoreInputRef = useRef<HTMLInputElement>(null);
+  const fileListRef = useRef<HTMLDivElement>(null);
+  const prevFilesLengthRef = useRef(0);
 
   // Sync dark mode to <html data-theme>
   useEffect(() => {
@@ -34,6 +36,13 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-paw-cursor', pawCursor ? 'true' : 'false');
   }, [pawCursor]);
+
+  useEffect(() => {
+    if (prevFilesLengthRef.current === 0 && files.length > 0) {
+      fileListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    prevFilesLengthRef.current = files.length;
+  }, [files.length]);
 
   function flashMood(mood: HeadMood, duration = 1200) {
     setHeadMood(mood);
@@ -181,6 +190,7 @@ export default function App() {
             onFiles={addFiles}
           />
           {files.length > 0 && (
+            <div ref={fileListRef}>
             <FileList
               files={files}
               dragId={dragId}
@@ -198,6 +208,7 @@ export default function App() {
               onAddMore={() => addMoreInputRef.current?.click()}
               onClear={() => setFiles([])}
             />
+            </div>
           )}
         </>
       )}
