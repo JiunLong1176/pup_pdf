@@ -77,7 +77,13 @@ A dog-themed PDF merging web app. Built from a Claude design prototype (`/protot
 ```
 pup-pdf/
 ├── prototype/          # Original Claude design prototype (reference only, do not edit)
-└── app/                # Production Next.js app (this is what gets deployed)
+├── app/                # Next.js App Router directory (pages, layouts, etc.)
+├── components/         # React components
+├── lib/                # PDF merging utilities
+├── types/              # TypeScript types
+├── public/             # Static assets
+├── next.config.ts      # Next.js config (repo root)
+└── package.json        # package.json at repo root — Vercel deploys from root, not app/
 ```
 
 ## Tech Stack
@@ -158,7 +164,7 @@ Uses the HTML5 drag API (`draggable`, `onDragStart`, `onDragOver`, `onDrop`, `on
 ## Deploying to Vercel
 
 1. Push the repo to GitHub
-2. Import on Vercel — set **Root Directory** to `app`
+2. Import on Vercel — leave **Root Directory** blank (repo root, not `app`)
 3. No environment variables needed
 4. Framework preset: Next.js (auto-detected)
 
