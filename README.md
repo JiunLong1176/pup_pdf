@@ -28,7 +28,6 @@ Combine multiple PDF files into one — right in your browser. No uploads, no se
 ## Getting Started
 
 ```bash
-cd app
 npm install
 npm run dev
 ```
@@ -39,13 +38,31 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 pup-pdf/
-├── prototype/       # Original design prototype (reference)
-└── app/             # Next.js production app
-    ├── app/         # Routes and global styles
-    ├── components/  # UI components + SVG puppies
-    ├── lib/         # pdf-lib integration
-    ├── hooks/       # usePdfMerge hook
-    └── types/       # TypeScript types
+├── app/              # Next.js App Router (routes + global styles)
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/       # UI components + SVG puppy illustrations
+│   ├── App.tsx       # Main state machine
+│   ├── Header.tsx
+│   ├── DropZone.tsx
+│   ├── FileList.tsx
+│   ├── FileRow.tsx
+│   ├── CombiningView.tsx
+│   ├── DoneView.tsx
+│   ├── BackgroundDecor.tsx
+│   └── puppies/      # SVG illustrations (Puppy, RunningPuppy, etc.)
+├── hooks/
+│   └── usePdfMerge.ts
+├── lib/
+│   ├── pdf-merge.ts  # pdf-lib integration
+│   └── theme.ts      # Color tokens
+├── types/
+│   └── index.ts
+├── public/           # Static assets
+├── prototype/        # Original design prototype (reference only)
+├── next.config.ts
+└── package.json
 ```
 
 ## Deploy
